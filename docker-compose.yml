@@ -1,0 +1,30 @@
+version : '3.9'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: postgres_base
+    environment:
+        POSTGRES_USER: postgres
+        POSTGRES_PASSWORD: 332006
+        POSTGRES_DB : student
+
+    ports:
+      - "2345:5432"
+    
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: student_crud
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL: postgres://postgres:332006@postgres:5432/student
+
+
+volumes:
+  postgres_data:

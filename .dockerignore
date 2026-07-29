@@ -1,0 +1,16 @@
+node_modules
+dist
+generated
+coverage
+.env
+.env.*
+.git
+.agents
+.claude
+.windsurf
+test
+*.log
+npm-debug.log*
+Dockerfile
+.dockerignore
+README.md
